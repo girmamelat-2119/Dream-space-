@@ -141,16 +141,58 @@ function App() {
   };
 
   return (
-    <div className="bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 text-white min-h-screen p-4 md:p-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 text-transparent bg-clip-text mb-3 animate-pulse">
-            DreamSpace AI
-          </h1>
-          <p className="text-gray-300 text-lg">
-            Transform your space with the power of artificial intelligence
-          </p>
+    <div className="relative bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900 text-white min-h-screen p-4 md:p-8">
+      {/* Background Image Overlay */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <img 
+          src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920&q=80&auto=format&fit=crop" 
+          alt="Interior design background" 
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-purple-900/40 to-gray-900/80"></div>
+      </div>
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Hero Header */}
+        <div className="relative mb-8 md:mb-12 rounded-2xl overflow-hidden border border-gray-700/50 shadow-2xl">
+          {/* Hero Background Image */}
+          <div className="absolute inset-0">
+            <img 
+              src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920&q=80&auto=format&fit=crop" 
+              alt="Beautiful interior design" 
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-gray-900/70 via-purple-900/60 to-gray-900/70"></div>
+          </div>
+          
+          {/* Hero Content */}
+          <div className="relative z-10 text-center py-12 md:py-16 px-6">
+            {/* Decorative background circles */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              <div className="absolute top-0 left-1/4 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"></div>
+              <div className="absolute top-0 right-1/4 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl"></div>
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 text-transparent bg-clip-text mb-3 animate-pulse">
+              DreamSpace AI
+            </h1>
+            <p className="text-gray-200 text-lg md:text-xl max-w-2xl mx-auto mb-2">
+              Transform your space with the power of artificial intelligence ✨
+            </p>
+            <p className="text-gray-400 text-sm">
+              Upload • Customize • Transform in seconds
+            </p>
+          </div>
+        </div>
+
+        {/* Feature Badge */}
+        <div className="flex justify-center mb-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-900/50 to-pink-900/50 border border-purple-700/50 rounded-full">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+            </span>
+            <span className="text-sm font-medium text-purple-300">4 Powerful AI Modes</span>
+          </div>
         </div>
 
         {/* Tab Navigation */}
@@ -334,10 +376,20 @@ function App() {
                   className="w-full rounded-xl border-2 border-gray-600 shadow-lg hover:shadow-xl transition-shadow duration-300"
                 />
               ) : (
-                <div className="w-full aspect-square bg-gray-900/50 border-2 border-dashed border-gray-600 rounded-xl flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-4xl mb-2">🖼️</div>
-                    <p className="text-gray-500">No image uploaded</p>
+                <div className="w-full aspect-square bg-gradient-to-br from-gray-900/50 to-purple-900/20 border-2 border-dashed border-gray-600 rounded-xl flex items-center justify-center relative overflow-hidden group">
+                  {/* Background Image */}
+                  <img 
+                    src="https://images.unsplash.com/photo-1556909114-36694dd9a9f5?w=800&q=80&auto=format&fit=crop" 
+                    alt="Sample room" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-gray-900/50 to-purple-900/30"></div>
+                  <div className="text-center relative z-10">
+                    <svg className="w-16 h-16 mx-auto mb-3 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <p className="text-gray-500 font-medium">No image uploaded</p>
+                    <p className="text-gray-600 text-xs mt-1">Upload your room photo above</p>
                   </div>
                 </div>
               )}
@@ -362,10 +414,24 @@ function App() {
                   className="w-full rounded-xl border-2 border-purple-600 shadow-lg shadow-purple-900/50 hover:shadow-purple-700/70 transition-all duration-300 hover:scale-[1.02]"
                 />
               ) : (
-                <div className="w-full aspect-square bg-gray-900/50 border-2 border-dashed border-gray-600 rounded-xl flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-4xl mb-2">🌟</div>
-                    <p className="text-gray-500">Your result will appear here</p>
+                <div className="w-full aspect-square bg-gradient-to-br from-gray-900/50 to-pink-900/20 border-2 border-dashed border-purple-600/30 rounded-xl flex items-center justify-center relative overflow-hidden group">
+                  {/* Background Image */}
+                  <img 
+                    src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80&auto=format&fit=crop" 
+                    alt="Redesigned room example" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-45 transition-opacity duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-gray-900/60 to-pink-900/40"></div>
+                  <div className="absolute inset-0">
+                    <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl animate-pulse"></div>
+                    <div className="absolute bottom-1/4 right-1/4 w-32 h-32 bg-pink-500/10 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+                  </div>
+                  <div className="text-center relative z-10">
+                    <svg className="w-20 h-20 mx-auto mb-3 text-purple-500/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                    </svg>
+                    <p className="text-gray-400 font-medium mb-1">Your result will appear here</p>
+                    <p className="text-gray-600 text-xs">AI-powered transformation ✨</p>
                   </div>
                 </div>
               )}
@@ -375,9 +441,29 @@ function App() {
 
         {/* Footer */}
         <div className="text-center mt-12 pb-4">
-          <p className="text-gray-400 text-lg font-bold">
-            Powered by <span className="bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text font-bold">Cursor</span>
-          </p>
+          <div className="flex items-center justify-center gap-3">
+            {/* Custom Cursor Logo SVG */}
+            <div className="bg-white rounded-lg p-2 shadow-lg">
+              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="cursorLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#3B82F6" />
+                    <stop offset="100%" stopColor="#8B5CF6" />
+                  </linearGradient>
+                </defs>
+                <path 
+                  d="M4 3L11 20L13.5 13.5L20 11L4 3Z" 
+                  fill="url(#cursorLogoGradient)" 
+                  stroke="url(#cursorLogoGradient)" 
+                  strokeWidth="0.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <p className="text-gray-400 text-lg font-bold">
+              Powered by <span className="bg-gradient-to-r from-blue-400 to-purple-400 text-transparent bg-clip-text font-bold">Cursor</span>
+            </p>
+          </div>
         </div>
       </div>
     </div>
